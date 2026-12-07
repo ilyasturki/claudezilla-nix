@@ -12,24 +12,19 @@ help, because a client cannot call a tool whose schema was never advertised.
 
 The CallTool handler already processes firefox_activate unconditionally, ahead
 of every activation check, so simply keeping it listed is enough to make
-widening work. Eager mode already prepended GATEWAY_TOOLS; building the list
-the same way in every mode keeps firefox_activate listed exactly once there.
+widening work.
 
 diff --git a/mcp/server.js b/mcp/server.js
-index ca7ddba..9afe268 100644
+index e3f6fad..2b06d4c 100644
 --- a/mcp/server.js
 +++ b/mcp/server.js
-@@ -1380,11 +1380,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
-   // After activation: filter by activated categories + canNavigate check
-   const navigateAllowed = await canNavigate();
- 
--  let availableTools = TOOLS.filter(tool => activatedCategories.has(tool.category));
--  if (TOOL_MODE === 'all') {
--    // In eager mode, retain firefox_activate in tool list as a compatible no-op
--    availableTools = [...GATEWAY_TOOLS, ...availableTools];
--  }
-+  // Listed in every mode so a session that activated a narrow category (e.g. "diagnose") can still widen it
-+  let availableTools = [...GATEWAY_TOOLS, ...TOOLS.filter(tool => activatedCategories.has(tool.category))];
-   if (!navigateAllowed) {
-     availableTools = availableTools.filter(tool => tool.name !== 'firefox_navigate');
+@@ -1657,7 +1657,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
    }
+ 
+   // Filter by activated categories (everything in the default 'all' mode)
+-  const availableTools = TOOLS.filter(tool => activatedCategories.has(tool.category));
++  // Listed in every mode so a session that activated a narrow category (e.g. "diagnose") can still widen it
++  const availableTools = [...GATEWAY_TOOLS, ...TOOLS.filter(tool => activatedCategories.has(tool.category))];
+   return { tools: availableTools.map(toWireTool) };
+ });
+ 
