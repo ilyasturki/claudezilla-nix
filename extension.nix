@@ -9,11 +9,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "claudezilla-firefox-extension";
-  version = "0.7.7";
+  version = "0.7.9";
 
   src = fetchurl {
-    url = "https://addons.mozilla.org/firefox/downloads/file/5213769/claudezilla-${finalAttrs.version}.xpi";
-    hash = "sha256-xPW2/LXeSyI/bwrWHDfDpWZnS5TfvhClTAORisuQB74=";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5482686/claudezilla-${finalAttrs.version}.xpi";
+    hash = "sha256-lTYgfiHF+evpPbp+p9xmZQ9NGRWiAftMonVD5mUGXq4=";
   };
 
   dontUnpack = true;
