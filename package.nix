@@ -12,19 +12,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "claudezilla";
-  version = "0.7.7";
+  version = "0.7.9";
 
   src = fetchFromGitHub {
     owner = "boot-industries";
     repo = "claudezilla";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ufIQex0+46itonsABIt0yLt8M2uElx+E088kPdzdmRI=";
+    hash = "sha256-sJVhFvUa+l1HDOSG2xVxtQfs6MdqVDJ+MVAs3dgodzk=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/mcp";
-    hash = "sha256-tpQyzgieTe7TjW2WI7p/2MvCJTo+YwJbJIgWScCgm10=";
+    hash = "sha256-B1eUkYN3WPgHFOVfCpd7PrnAsF80m542GoYxUHPD8Bs=";
     fetcherVersion = 3;
     pnpm = pnpm_10;
   };
